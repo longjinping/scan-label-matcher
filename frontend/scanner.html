@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标签扫描匹配系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="scanner.css">
+</head>
+<body>
+    <div class="scanner-container">
+        <!-- 顶部导航 -->
+        <header class="scanner-header">
+            <button class="back-btn" onclick="goBack()">&#8592; 返回</button>
+            <h1>标签扫描匹配系统</h1>
+            <span class="header-badge" id="project-name">加载中...</span>
+        </header>
+
+        <!-- 控制栏 -->
+        <div class="control-bar">
+            <div class="ctrl-left">
+                <label class="ctrl-label">选择买家:</label>
+                <select id="buyer-select" class="buyer-select" onchange="onBuyerChange()">
+                    <option value="">-- 请选择买家公司 --</option>
+                    <option value="buyer-a">Buyer A Electronics Ltd.</option>
+                    <option value="buyer-b">Buyer B Manufacturing Co.</option>
+                    <option value="buyer-c">Buyer C Distribution Inc.</option>
+                </select>
+            </div>
+            <div class="ctrl-right">
+                <button class="ctrl-btn" onclick="simulateScan()">&#128260; 模拟扫描</button>
+                <button class="ctrl-btn primary" onclick="openCamera()">&#128247; 打开摄像头</button>
+            </div>
+        </div>
+
+        <!-- 主内容区：左右标签 -->
+        <div class="labels-wrapper">
+            <!-- 左侧：供应商标签 -->
+            <div class="label-panel supplier">
+                <div class="label-panel-header">
+                    <h2>Supplier Label</h2>
+                    <span class="label-badge supplier-badge">供应商标签</span>
+                </div>
+                <div class="label-content" id="supplier-content">
+                    <div class="label-placeholder">
+                        <div class="placeholder-icon">&#128203;</div>
+                        <p>等待扫描供应商标签...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中间：验证状态 -->
+            <div class="match-verifier" id="match-verifier">
+                <div class="verifier-circle" id="verifier-circle">
+                    <span class="verifier-icon">&#9888;</span>
+                </div>
+                <div class="verifier-line"></div>
+                <p class="verifier-text" id="verifier-text">待验证</p>
+            </div>
+
+            <!-- 右侧：买家标签 -->
+            <div class="label-panel buyer">
+                <div class="label-panel-header">
+                    <h2>Buyer Label</h2>
+                    <span class="label-badge buyer-badge">买家标签</span>
+                </div>
+                <div class="label-content" id="buyer-content">
+                    <div class="label-placeholder">
+                        <div class="placeholder-icon">&#128203;</div>
+                        <p>请先选择买家并扫描</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 扫描操作区 -->
+        <div id="camera-zone" class="camera-zone" style="display:none;">
+            <div class="camera-box">
+                <video id="camera-preview" autoplay playsinline></video>
+                <div class="scan-frame">
+                    <div class="scan-corner tl"></div>
+                    <div class="scan-corner tr"></div>
+                    <div class="scan-corner bl"></div>
+                    <div class="scan-corner br"></div>
+                    <div class="scan-line-animated"></div>
+                </div>
+            </div>
+            <div class="camera-actions">
+                <button class="ctrl-btn" onclick="captureScan()">&#128247; 拍照识别</button>
+                <button class="ctrl-btn" onclick="closeCamera()">&#10006; 关闭摄像头</button>
+            </div>
+            <canvas id="capture-canvas" style="display:none;"></canvas>
+        </div>
+
+        <!-- 扫描输入区 -->
+        <div class="scan-input-area">
+            <div class="scan-input-row">
+                <input type="text" id="barcode-input" placeholder="手动输入条码/GTIN/批次号..." class="barcode-input">
+                <button class="ctrl-btn" onclick="manualVerify()">&#128270; 查询验证</button>
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="action-bar">
+            <button class="action-btn" onclick="printLabels()">&#128424; 打印标签</button>
+            <button class="action-btn primary" onclick="resetScan()">&#10227; 重新扫描</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <script src="scanner.js"></script>
+</body>
+</html>

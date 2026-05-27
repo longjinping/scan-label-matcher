@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python前后端分离项目</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 简易TODO应用</h1>
+            <p class="subtitle">基于Flask + 原生JavaScript的前后端分离项目</p>
+        </header>
+
+        <div class="app-status">
+            <span id="status-indicator" class="status-dot"></span>
+            <span id="status-text">检查后端连接...</span>
+        </div>
+
+        <div class="input-section">
+            <input type="text" id="item-input" placeholder="输入新项目..." />
+            <button id="add-btn" onclick="addItem()">添加</button>
+        </div>
+
+        <div class="items-section">
+            <h2>项目列表</h2>
+            <div id="items-container" class="items-list">
+                <p class="empty-message">暂无项目，请添加...</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>✅ 前端由后端直接提供 | API地址: <code>/api</code></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
